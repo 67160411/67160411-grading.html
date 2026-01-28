@@ -121,8 +121,8 @@
     </div>
 
     <div class="button-group">
-      <button id="btn-calculate">Calculate Grade</button>
-      <button id="btn-clear">Clear</button>
+      <button id="btn-calculate"onclick="handleCalculate()">Calculate Grade</button>
+      <button id="btn-clear" onclick="handleClear()">Clear</button>
     </div>
 
     <div id="result-container">
@@ -212,6 +212,55 @@
     } else {
         return JSON.parse(studentData);
     }
+}
+
+    //2.7
+    function handleCalculate() {
+    const name = document.getElementById("student-name").value.trim();
+    const subject = document.getElementById("subject-name").value.trim();
+    const midterm = document.getElementById("midterm-score").value;
+    const finalExam = document.getElementById("final-score").value;
+    const assignment = document.getElementById("assignment-score").value;
+
+    if (name === "" || subject === "") {
+        alert("Please enter student name and subject");
+        return;
+    }
+
+    if (isNaN(midterm) || isNaN(finalExam) || isNaN(assignment)) {
+        alert("Please enter valid numbers only");
+        return;
+    }
+
+    if (
+        !validateScore(midterm) ||
+        !validateScore(finalExam) ||
+        !validateScore(assignment)
+    ) {
+        alert("All scores must be between 0-100");
+        return;
+    }
+
+    const score = calculateScore(midterm, finalExam, assignment);
+    const grade = calculateGrade(score);
+    const status = getStatus(grade);
+
+    document.getElementById("total-score").innerText = score.toFixed(2);
+    document.getElementById("final-grade").innerText = grade;
+    document.getElementById("pass-status").innerText = status;
+    document.getElementById("result-container").style.display = "block";
+
+    const data = {
+        name: name,
+        subject: subject,
+        midterm: Number(midterm),
+        final: Number(finalExam),
+        assignment: Number(assignment),
+        score: score,
+        grade: grade,
+        status: status
+    };
+    saveToStorage(data);
 }
 
   </script>
