@@ -132,5 +132,27 @@
     </div>
   </div>
 
+  <script>
+
+    function validateScore(score) {
+      if (score === "") {
+        return false;
+      }
+      const num = Number(score);
+      if (isNaN(num) || num < 0 || num > 100) {
+        return false;
+      }
+      return true;
+    }
+
+    console.log(validateScore(85));
+    console.log(validateScore("85"));
+    console.log(validateScore("abc"));
+    console.log(validateScore(-5));
+    console.log(validateScore(105));
+    console.log(validateScore(""));
+
+  </script>
+
 </body>
 </html>
