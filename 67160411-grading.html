@@ -130,8 +130,13 @@
       <p>Final Grade: <span id="final-grade">-</span></p>
       <p>Status: <span id="pass-status">-</span></p>
     </div>
-  </div>
 
+    <div id="previous-data">
+      <h3>Load Previous Data</h3>
+      <ul id="data-list"></ul>
+    </div>
+  </div>
+  
   <script>
 
     //2.1
@@ -272,6 +277,30 @@
     document.getElementById("assignment-score").value = "";
     document.getElementById("result-container").style.display = "none";
 }
+
+    //2.9
+    window.addEventListener("DOMContentLoaded", () => {
+
+    const dataList = document.getElementById("data-list");
+    const data = loadFromStorage();
+
+    if (data === null || data.length === 0) {
+    dataList.innerHTML = "<li>No data.</li>";
+    return;
+  }
+
+    dataList.innerHTML = data
+    .map(item => `
+      <li>
+        ${item.name} - ${item.subject} |
+        Score: ${item.score} |
+        Grade: ${item.grade} |
+        ${item.status}
+      </li>
+    `)
+    .join("");
+});
+
   </script>
 
 </body>
