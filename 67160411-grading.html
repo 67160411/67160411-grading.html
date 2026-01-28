@@ -121,8 +121,8 @@
     </div>
 
     <div class="button-group">
-      <button id="btn-calculate"onclick="handleCalculate()">Calculate Grade</button>
-      <button id="btn-clear" onclick="handleClear()">Clear</button>
+      <button id="btn-calculate">Calculate Grade</button>
+      <button id="btn-clear">Clear</button>
     </div>
 
     <div id="result-container">
@@ -300,6 +300,18 @@
     `)
     .join("");
 });
+
+    //2.10
+    window.addEventListener("DOMContentLoaded", () => {
+
+    const calculateBtn = document.getElementById("btn-calculate");
+    const clearBtn = document.getElementById("btn-clear");
+
+    calculateBtn.addEventListener("click", handleCalculate);
+    clearBtn.addEventListener("click", handleClear);
+
+});
+
 
   </script>
 
