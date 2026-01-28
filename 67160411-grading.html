@@ -191,6 +191,18 @@
     console.log(getStatus("D"));
     console.log(getStatus("F"));
 
+    //2.5
+    function saveToStorage(data) {
+    let studentData = localStorage.getItem("studentData");
+    if (studentData === null) {
+        studentData = [];
+    } else {
+        studentData = JSON.parse(studentData);
+    }
+    studentData.push(data);
+    localStorage.setItem("studentData", JSON.stringify(studentData));
+}
+
   </script>
 
 </body>
