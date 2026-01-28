@@ -203,6 +203,17 @@
     localStorage.setItem("studentData", JSON.stringify(studentData));
 }
 
+    //2.6
+    function loadFromStorage() {
+    let studentData = localStorage.getItem("studentData");
+
+    if (studentData === null) {
+        return null;
+    } else {
+        return JSON.parse(studentData);
+    }
+}
+
   </script>
 
 </body>
