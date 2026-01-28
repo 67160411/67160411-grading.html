@@ -134,6 +134,7 @@
 
   <script>
 
+    //2.1
     function validateScore(score) {
       if (score === "") {
         return false;
@@ -152,27 +153,14 @@
     console.log(validateScore(105));
     console.log(validateScore(""));
 
-    function calculateGrade(score) {
-    if (score >= 80) {
-        return "A";
-    } else if (score >= 70) {
-        return "B";
-    } else if (score >= 60) {
-        return "C";
-    } else if (score >= 50) {
-        return "D";
-    } else {
-        return "F";
+    //2.2
+    function calculateScore(midterm, finalExam, assignment) {
+    return (midterm * 0.2) + (finalExam * 0.5) + (assignment * 0.3);
     }
-}
+    console.log(calculateScore(80, 90, 70));
 
-    console.log(calculateGrade(85));
-    console.log(calculateGrade(75));
-    console.log(calculateGrade(65));
-    console.log(calculateGrade(55));
-    console.log(calculateGrade(40));
 
   </script>
 
 </body>
-</html>
+</html> 
